@@ -1,0 +1,223 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+}
+
+.slider-container {
+    display: flex;
+    gap: 0;
+    margin-bottom: 30px;
+    background: #f0f0f0;
+    border-radius: 10px;
+    padding: 5px;
+    position: relative;
+}
+
+.slider-btn {
+    flex: 1;
+    padding: 12px 20px;
+    background: transparent;
+    color: #666;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.3s;
+    position: relative;
+    z-index: 1;
+    transition: all 0.2s;
+}
+
+.slider-btn.active {
+    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.slider-btn:hover:not(.active) {
+    color: #333;
+}
+
+.input {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+input[type="text"] {
+    flex: 1;
+    min-width: 200px;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: #667eea;
+}
+
+button {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+img {
+    max-width: 250px;
+    width: 100%;
+    display: none;
+    margin: 0 auto;
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+img[src]:not([src=""]) {
+    display: block;
+    animation: fadeInScale 0.6s ease forwards;
+}
+
+.view,
+.download {
+    width: 100%;
+    padding: 15px 30px;
+    display: none;
+    margin-top: 4vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+}
+
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Tablet and smaller screens */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 25px;
+    }
+
+    input[type="text"] {
+        font-size: 15px;
+        padding: 12px;
+    }
+
+    button {
+        font-size: 15px;
+        padding: 12px 25px;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 25px 20px;
+        border-radius: 15px;
+    }
+
+    .input {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        min-width: unset;
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    button {
+        width: 100%;
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    img {
+        max-width: 200px;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+    .container {
+        padding: 20px 15px;
+    }
+
+    .slider-btn {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    input[type="text"],
+    button {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    img {
+        max-width: 180px;
+    }
+}
